@@ -35,3 +35,17 @@ def test_estudiantes_nuevo_ver_bloqueado():
     assert historial.esta_bloqueada("Pedro") == False
 
 
+
+
+def test_no_presentarse_suma_tres_puntos_y_bloquea():
+    historial = HistorialDePenalizaciones()
+    historial.no_presentarse("ana")
+    assert historial.esta_bloqueada("ana")
+
+
+def test_penalizaciones_de_un_estudiante_no_bloquean_a_otro():
+    historial = HistorialDePenalizaciones()
+    historial.cancelar("ana", 30)
+    historial.cancelar("ana", 600)
+    assert historial.esta_bloqueada("ana")
+    assert not historial.esta_bloqueada("beto")

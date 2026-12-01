@@ -56,3 +56,6 @@ class HistorialDePenalizaciones:
           self._puntos[estudiante] = 0
       return self._puntos[estudiante] >= PUNTOS_PARA_BLOQUEAR
 
+
+    def no_presentarse(self, estudiante):
+        self._sumar(estudiante, 3)
